@@ -550,6 +550,24 @@ section{
     display:block;
 }
 
+.photo-status{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    max-width:72%;
+    padding:8px 12px;
+    background:rgba(0,0,0,.85);
+    border-radius:7px;
+    color:#fff;
+    font-size:13px;
+    text-align:center;
+    pointer-events:none;
+    z-index:4;
+}
+
+.photo-status[hidden]{display:none;}
+
 .project-info{
     padding:18px;
 }
@@ -2225,10 +2243,111 @@ photos:[
 
 let currentCategory="crt";
 
+// Keep a small cache of loaded images, and avoid bulk downloads on slow connections.
+const imageCache=new Map();
+const canPrefetch=()=>!navigator.connection?.saveData &&
+    !["slow-2g","2g"].includes(navigator.connection?.effectiveType);
+const imageURL=path=>new URL(path.split("/").map(encodeURIComponent).join("/"),document.baseURI).href;
+let backgroundLoads=0;
+const prefetchQueue=new Set();
+
+function loadPhoto(url,priority="auto"){
+    const cached=imageCache.get(url);
+    if(cached){
+        if(priority==="high")cached.img.fetchPriority="high";
+        return cached.promise;
+    }
+    const img=new Image();
+    img.decoding="async";
+    img.fetchPriority=priority;
+    const entry={img,promise:null,ready:false};
+    entry.promise=new Promise((resolve,reject)=>{
+        img.onload=()=>{
+            entry.ready=true;
+            resolve(img.src);
+            for(const [key,value] of imageCache){
+                if(imageCache.size<=16)break;
+                if(value.ready&&key!==url)imageCache.delete(key);
+            }
+        };
+        img.onerror=()=>{
+            imageCache.delete(url);
+            reject(new Error("No se pudo cargar la imagen"));
+        };
+        img.src=url;
+    });
+    imageCache.set(url,entry);
+    return entry.promise;
+}
+
+function runPrefetch(){
+    if(!canPrefetch()){prefetchQueue.clear();return;}
+    while(backgroundLoads<2&&prefetchQueue.size){
+        const url=prefetchQueue.values().next().value;
+        prefetchQueue.delete(url);
+        if(imageCache.has(url))continue;
+        backgroundLoads++;
+        loadPhoto(url,"low").catch(()=>{}).finally(()=>{
+            backgroundLoads--;
+            runPrefetch();
+        });
+    }
+}
+function preloadAdjacent(category,index,direction){
+    if(category!==currentCategory||!canPrefetch()||
+       !document.getElementById("skins").classList.contains("active"))return;
+    const project=skinData[category][index];
+    if(project.photos.length<2)return;
+    const next=(project.currentPhoto+direction+project.photos.length)%project.photos.length;
+    const url=imageURL(project.photos[next]);
+    if(!imageCache.has(url))prefetchQueue.add(url);
+    runPrefetch();
+}
+
+const galleryObserver=typeof IntersectionObserver==="function"?
+    new IntersectionObserver(entries=>{
+        for(const entry of entries){
+            if(!entry.isIntersecting)continue;
+            galleryObserver.unobserve(entry.target);
+            preloadAdjacent(currentCategory,Number(entry.target.dataset.projectIndex),1);
+        }
+    },{rootMargin:"150px"}):null;
+
+function showPhotoStatus(status,message){
+    status.textContent=message;
+    status.hidden=!message;
+}
+
+function retryURL(url){
+    const retry=new URL(url);
+    retry.searchParams.set("retry",Date.now());
+    return retry.href;
+}
+
+function watchInitialImage(img,status){
+    let retried=false;
+    const onError=()=>{
+        if(img.dataset.request)return;
+        if(!retried){
+            retried=true;
+            img.loading="eager";
+            img.src=retryURL(img.src);
+        }else{
+            showPhotoStatus(status,"No se pudo cargar esta foto. Prueba otra.");
+        }
+    };
+    img.addEventListener("error",onError);
+    img.addEventListener("load",()=>{
+        if(!img.dataset.request)showPhotoStatus(status,"");
+    });
+    if(img.complete&&!img.naturalWidth)onError();
+}
 
 function renderSkins(category){
 
 currentCategory=category;
+if(galleryObserver)galleryObserver.disconnect();
+prefetchQueue.clear();
 
 const container=
 document.getElementById("skinProjects");
@@ -2264,9 +2383,11 @@ onclick="changePhoto('${category}',${index},-1)"
 id="photo-${category}-${index}"
 loading="lazy"
 decoding="async"
-src="${project.photos[0]}"
+src="${imageURL(project.photos[0])}"
 alt="${project.name}"
 >
+
+<span class="photo-status" role="status" hidden></span>
 
 
 <button
@@ -2307,6 +2428,13 @@ Diseño realizado por MAV
 
 
 container.appendChild(card);
+const img=card.querySelector("img");
+watchInitialImage(img,card.querySelector(".photo-status"));
+const warm=()=>preloadAdjacent(category,index,1);
+card.addEventListener("pointerenter",warm);
+card.addEventListener("focusin",warm);
+card.dataset.projectIndex=index;
+if(galleryObserver)galleryObserver.observe(card);
 
 });
 
@@ -2314,67 +2442,45 @@ container.appendChild(card);
 
 
 
-/* =========================
-   CAMBIAR FOTO
-========================= */
-
-function changePhoto(
-category,
-projectIndex,
-direction
-){
-
-const project=
-skinData[category][projectIndex];
 
 
-if(
-project.currentPhoto === undefined
-){
-
-project.currentPhoto=0;
-
+async function changePhoto(category,projectIndex,direction){
+    const project=skinData[category][projectIndex];
+    const img=document.getElementById(`photo-${category}-${projectIndex}`);
+    if(!img)return;
+    const status=img.parentElement.querySelector(".photo-status");
+    const count=project.photos.length;
+    const target=(Number(img.dataset.pendingIndex??project.currentPhoto)+direction+count)%count;
+    const token=String(Number(img.dataset.request||0)+1);
+    img.dataset.request=token;
+    img.dataset.pendingIndex=String(target);
+    const url=imageURL(project.photos[target]);
+    const busy=setTimeout(()=>{
+        if(img.isConnected&&img.dataset.request===token)
+            showPhotoStatus(status,"Cargando foto…");
+    },180);
+    try{
+        let loadedURL;
+        try{loadedURL=await loadPhoto(url,"high");}
+        catch{loadedURL=await loadPhoto(retryURL(url),"high");}
+        if(!img.isConnected||img.dataset.request!==token)return;
+        img.loading="eager";
+        img.src=loadedURL;
+        project.currentPhoto=target;
+        document.getElementById(`counter-${category}-${projectIndex}`).textContent=
+            `${target+1} / ${count}`;
+        showPhotoStatus(status,"");
+        preloadAdjacent(category,projectIndex,direction);
+        preloadAdjacent(category,projectIndex,-direction);
+    }catch{
+        if(img.isConnected&&img.dataset.request===token){
+            showPhotoStatus(status,"No se pudo cargar esta foto. Pulsa una flecha para continuar.");
+        }
+    }finally{
+        clearTimeout(busy);
+        if(img.dataset.request===token)delete img.dataset.pendingIndex;
+    }
 }
-
-
-project.currentPhoto+=direction;
-
-
-if(
-project.currentPhoto < 0
-){
-
-project.currentPhoto=
-project.photos.length-1;
-
-}
-
-
-if(
-project.currentPhoto >=
-project.photos.length
-){
-
-project.currentPhoto=0;
-
-}
-
-
-document.getElementById(
-`photo-${category}-${projectIndex}`
-).src=
-project.photos[project.currentPhoto];
-
-
-document.getElementById(
-`counter-${category}-${projectIndex}`
-).textContent=
-
-`${project.currentPhoto+1} / ${project.photos.length}`;
-
-}
-
-
 
 /* =========================
    TABS SKINS
