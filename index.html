@@ -2478,7 +2478,7 @@ async function changePhoto(category,projectIndex,direction){
         }
     }finally{
         clearTimeout(busy);
-        if(img.dataset.request===token)delete img.dataset.pendingIndex;
+        if(img.dataset.request===token&&project.currentPhoto===target)delete img.dataset.pendingIndex;
     }
 }
 
