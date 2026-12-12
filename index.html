@@ -4,12 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>MAV — Multiservicios Alex Valiente</title>
+<title>MAV | Impresión 3D personalizada, simracing y servicios digitales</title>
+<meta name="description" content="MAV — Multiservicios Alex Valiente. Diseño e impresión 3D a medida, skins para iRacing, edición de vídeo, miniaturas y servicios informáticos. Solicita presupuesto sin compromiso.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" type="image/webp" href="logo.WebP">
+<link rel="canonical" href="https://serviciosmav.com/">
 
-<meta
-    name="description"
-    content="MAV — Multiservicios Alex Valiente. Más de 50 skins realizadas, miniaturas, edición de vídeo, simracing, informática, impresión 3D personalizada y mucho más."
->
+<!-- Vista previa al compartir -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="MAV — Multiservicios Alex Valiente">
+<meta property="og:title" content="MAV | Impresión 3D personalizada, simracing y servicios digitales">
+<meta property="og:description" content="MAV — Multiservicios Alex Valiente. Diseño e impresión 3D a medida, skins para iRacing, edición de vídeo, miniaturas y servicios informáticos. Solicita presupuesto sin compromiso.">
+<meta property="og:url" content="https://serviciosmav.com/">
+<meta property="og:image" content="https://serviciosmav.com/logo.WebP">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:alt" content="Logotipo de MAV">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MAV | Impresión 3D personalizada, simracing y servicios digitales">
+<meta name="twitter:description" content="MAV — Multiservicios Alex Valiente. Diseño e impresión 3D a medida, skins para iRacing, edición de vídeo, miniaturas y servicios informáticos. Solicita presupuesto sin compromiso.">
+<meta name="twitter:image" content="https://serviciosmav.com/logo.WebP">
+<meta name="twitter:image:alt" content="Logotipo de MAV">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "MAV",
+  "alternateName": "Multiservicios Alex Valiente",
+  "url": "https://serviciosmav.com/",
+  "logo": "https://serviciosmav.com/logo.WebP",
+  "description": "MAV — Multiservicios Alex Valiente. Diseño e impresión 3D a medida, skins para iRacing, edición de vídeo, miniaturas y servicios informáticos. Solicita presupuesto sin compromiso."
+}
+</script>
 
 <style>
 
@@ -31,6 +58,21 @@
 
 html{
     scroll-behavior:smooth;
+    scroll-padding-top:110px;
+}
+
+a:focus-visible,
+button:focus-visible{
+    outline:3px solid var(--amarillo);
+    outline-offset:4px;
+}
+
+@media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *, *::before, *::after{
+        transition:none !important;
+        animation:none !important;
+    }
 }
 
 body{
@@ -741,8 +783,26 @@ footer strong{
 
 @media(max-width:850px){
 
+    .nav-container{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px 24px;
+        padding:10px 0;
+    }
+
     .nav-links{
-        display:none;
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:8px 18px;
+    }
+
+    .nav-links a{
+        padding:6px 0;
+    }
+
+    html{
+        scroll-padding-top:135px;
     }
 
     .services,
@@ -773,6 +833,34 @@ footer strong{
         font-size:16px;
     }
 
+    .nav-container{
+        flex-direction:column;
+        gap:5px;
+    }
+
+    .nav-links{
+        gap:6px 13px;
+        font-size:13px;
+    }
+
+    .nav-logo img{
+        height:40px;
+    }
+
+    .service,
+    .contact{
+        padding:24px 18px;
+    }
+
+    .contact-data{
+        overflow-wrap:anywhere;
+    }
+
+    .service-3d .btn{
+        max-width:100%;
+        white-space:normal;
+    }
+
 }
 
 </style>
@@ -786,11 +874,11 @@ footer strong{
      MENÚ
 ======================== -->
 
-<nav>
+<nav aria-label="Navegación principal">
 
 <div class="container nav-container">
 
-    <a href="#" class="nav-logo">
+    <a href="#" class="nav-logo" aria-label="MAV, inicio">
 
         <img
             src="logo.WebP"
@@ -1081,6 +1169,7 @@ footer strong{
 
 <button
     class="tab active"
+    aria-pressed="true"
     data-main-tab="skins"
 >
     🏎️ Skins
@@ -1089,6 +1178,7 @@ footer strong{
 
 <button
     class="tab"
+    aria-pressed="false"
     data-main-tab="impresion3d"
 >
     🖨️ Impresión 3D
@@ -1097,6 +1187,7 @@ footer strong{
 
 <button
     class="tab"
+    aria-pressed="false"
     data-main-tab="miniaturas"
 >
     🖼️ Miniaturas
@@ -1105,6 +1196,7 @@ footer strong{
 
 <button
     class="tab"
+    aria-pressed="false"
     data-main-tab="ediciones"
 >
     🎬 Ediciones
@@ -1132,6 +1224,7 @@ footer strong{
 
 <button
     class="tab active"
+    aria-pressed="true"
     data-skin="crt"
 >
     CRT
@@ -1140,6 +1233,7 @@ footer strong{
 
 <button
     class="tab"
+    aria-pressed="false"
     data-skin="propias"
 >
     Propias
@@ -1148,6 +1242,7 @@ footer strong{
 
 <button
     class="tab"
+    aria-pressed="false"
     data-skin="alien"
 >
     Comunidad Alien
@@ -1156,6 +1251,7 @@ footer strong{
 
 <button
     class="tab"
+    aria-pressed="false"
     data-skin="otros"
 >
     Otros
@@ -1240,6 +1336,8 @@ footer strong{
 <div class="thumbnail">
 
 <img
+loading="lazy"
+decoding="async"
 src="trabajos/miniaturas/como_ajustar_tu_camara_en_iracing.WebP"
 alt="Cómo ajustar tu cámara en iRacing"
 >
@@ -1250,6 +1348,8 @@ alt="Cómo ajustar tu cámara en iRacing"
 <div class="thumbnail">
 
 <img
+loading="lazy"
+decoding="async"
 src="trabajos/miniaturas/como_editar_un_video_en_adobe_premiere_pro.WebP"
 alt="Cómo editar un vídeo en Adobe Premiere Pro"
 >
@@ -1260,6 +1360,8 @@ alt="Cómo editar un vídeo en Adobe Premiere Pro"
 <div class="thumbnail">
 
 <img
+loading="lazy"
+decoding="async"
 src="trabajos/miniaturas/como_entrenar_la_semana_en_iracing.WebP"
 alt="Cómo entrenar la semana en iRacing"
 >
@@ -1270,6 +1372,8 @@ alt="Cómo entrenar la semana en iRacing"
 <div class="thumbnail">
 
 <img
+loading="lazy"
+decoding="async"
 src="trabajos/miniaturas/Como_hacer_skins_en_iRacing.WebP"
 alt="Cómo hacer skins en iRacing"
 >
@@ -1280,6 +1384,8 @@ alt="Cómo hacer skins en iRacing"
 <div class="thumbnail">
 
 <img
+loading="lazy"
+decoding="async"
 src="trabajos/miniaturas/como_poner_una_skin_en_iracing.WebP"
 alt="Cómo poner una skin en iRacing"
 >
@@ -1290,6 +1396,8 @@ alt="Cómo poner una skin en iRacing"
 <div class="thumbnail">
 
 <img
+loading="lazy"
+decoding="async"
 src="trabajos/miniaturas/development_update_S4_2026.png"
 alt="Development Update S4 2026"
 >
@@ -2131,6 +2239,8 @@ container.innerHTML="";
 skinData[category].forEach(
 (project,index)=>{
 
+project.currentPhoto=0;
+
 const card=
 document.createElement("div");
 
@@ -2143,6 +2253,7 @@ card.innerHTML=`
 
 <button
 class="arrow arrow-left"
+aria-label="Foto anterior"
 onclick="changePhoto('${category}',${index},-1)"
 >
 ‹
@@ -2151,6 +2262,8 @@ onclick="changePhoto('${category}',${index},-1)"
 
 <img
 id="photo-${category}-${index}"
+loading="lazy"
+decoding="async"
 src="${project.photos[0]}"
 alt="${project.name}"
 >
@@ -2158,6 +2271,7 @@ alt="${project.name}"
 
 <button
 class="arrow arrow-right"
+aria-label="Foto siguiente"
 onclick="changePhoto('${category}',${index},1)"
 >
 ›
@@ -2166,6 +2280,7 @@ onclick="changePhoto('${category}',${index},1)"
 
 <div
 class="photo-counter"
+aria-live="polite"
 id="counter-${category}-${index}"
 >
 
@@ -2280,11 +2395,15 @@ document
 "#skinTabs .tab"
 )
 .forEach(
-b=>b.classList.remove("active")
+b=>{
+    b.classList.remove("active");
+    b.setAttribute("aria-pressed","false");
+}
 );
 
 
 button.classList.add("active");
+button.setAttribute("aria-pressed","true");
 
 
 renderSkins(
@@ -2317,11 +2436,15 @@ document
 "[data-main-tab]"
 )
 .forEach(
-b=>b.classList.remove("active")
+b=>{
+    b.classList.remove("active");
+    b.setAttribute("aria-pressed","false");
+}
 );
 
 
 button.classList.add("active");
+button.setAttribute("aria-pressed","true");
 
 
 document
