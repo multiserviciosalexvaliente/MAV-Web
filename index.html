@@ -881,6 +881,55 @@ footer strong{
 
 }
 
+
+/* Desarrollo de programas y webs */
+.digital-projects{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+}
+.digital-card{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    min-width:0;
+    padding:20px;
+    background:var(--gris);
+    border:1px solid #292929;
+    border-radius:12px;
+    transition:transform .2s,border-color .2s;
+}
+a.digital-card:hover,a.digital-card:focus-visible{
+    transform:translateY(-3px);
+    border-color:var(--rojo);
+}
+.digital-art{
+    flex:0 0 124px;
+    width:124px;
+    height:124px;
+    overflow:hidden;
+    border-radius:9px;
+    display:grid;
+    place-items:center;
+    background:#202020;
+}
+.digital-art svg{display:block;width:100%;height:100%;}
+.digital-info{min-width:0;}
+.digital-info h3{font-size:19px;line-height:1.35;margin:5px 0 7px;}
+.digital-info p{color:#aaa;font-size:14px;line-height:1.5;}
+.digital-type{color:var(--amarillo);font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;}
+.digital-action{display:block;margin-top:12px;color:var(--amarillo);font-size:13px;font-weight:bold;}
+.digital-local{color:#aaa;font-weight:normal;}
+@media(max-width:850px){
+    .digital-projects{grid-template-columns:1fr;}
+}
+@media(max-width:430px){
+    .digital-card{padding:14px;gap:12px;}
+    .digital-art{flex-basis:83px;width:83px;height:83px;}
+    .digital-info h3{font-size:16px;}
+    .digital-info p{font-size:13px;}
+}
+
 </style>
 </head>
 
@@ -911,6 +960,7 @@ footer strong{
         <a href="#servicios">Servicios</a>
 
         <a href="#trabajos">Trabajos</a>
+        <a href="#desarrollo">Programas y webs</a>
 
         <a href="#precios">Precios</a>
 
@@ -1475,6 +1525,74 @@ class="btn btn-red"
 
 </section>
 
+
+
+<!-- ========================
+     DESARROLLO DE PROGRAMAS Y WEBS
+======================== -->
+
+<section id="desarrollo">
+<div class="container">
+    <h2 class="section-title">Desarrollo de <span>programas y webs</span></h2>
+    <p class="section-description">Creamos páginas web y programas personalizados, adaptados a las necesidades de cada proyecto. Conoce algunos de nuestros trabajos digitales.</p>
+    <div class="digital-projects">
+        <a class="digital-card" href="https://toniyesther.es/" target="_blank" rel="noopener noreferrer">
+    <div class="digital-art" aria-hidden="true"><svg viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="124" height="124" fill="#faf7f1"/><circle cx="62" cy="62" r="44" fill="none" stroke="#181818" stroke-width="1.6"/><path d="M37 39H74M55 39V82M65 48H87M65 48V82H87M65 64H82" fill="none" stroke="#181818" stroke-width="3.1" stroke-linecap="square"/><text x="62" y="96" text-anchor="middle" fill="#181818" font-family="Georgia,serif" font-size="8">Toñi &amp; Esther</text></svg></div>
+    <div class="digital-info">
+        <span class="digital-type">Página web</span>
+        <h3>Toñi &amp; Esther</h3>
+        <p>Web de peluquería, estética y barbería.</p>
+        <span class="digital-action">Visitar web ↗</span>
+    </div>
+</a>
+        <a class="digital-card" href="https://multiserviciosalexvaliente.github.io/torneo-ajedrez/?demo=1" target="_blank" rel="noopener noreferrer">
+    <div class="digital-art" aria-hidden="true"><svg viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="124" height="124" fill="#211a11"/><defs><pattern id="mavChessTiles" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#e1c180"/><path d="M0 0H16V16H0ZM16 16H32V32H16Z" fill="#775023"/></pattern></defs><rect x="14" y="14" width="96" height="96" rx="3" fill="url(#mavChessTiles)" stroke="#d7ae5b" stroke-width="2"/><circle cx="62" cy="61" r="38" fill="#151515" opacity=".92"/><path d="M39 85H85L82 76H46ZM47 73H78L75 65Q86 53 73 39L60 28L57 39L45 44L36 59L44 65L56 57Q59 62 47 73Z" fill="#ffe1a0" stroke="#4a3014" stroke-width="1.5" stroke-linejoin="round"/><circle cx="58" cy="46" r="2" fill="#4a3014"/></svg></div>
+    <div class="digital-info">
+        <span class="digital-type">Página web · Demo</span>
+        <h3>Web de torneo de ajedrez del IES Río Júcar 2026</h3>
+        <p>Gestión de emparejamientos, tableros, resultados y clasificación. Accede a la demostración del torneo.</p>
+        <span class="digital-action">Abrir versión demo ↗</span>
+    </div>
+</a>
+        <article class="digital-card">
+    <div class="digital-art" aria-hidden="true"><svg viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="124" height="124" fill="#151515"/><rect x="13" y="23" width="98" height="69" rx="6" fill="#101010" stroke="#565656" stroke-width="2"/><path d="M21 31H103" stroke="#e30613" stroke-width="4"/><text x="23" y="45" font-family="Arial" font-weight="bold" font-size="8" fill="#ffd000">P1</text><path d="M22 51H61M22 61H54M22 71H67" stroke="#dedede" stroke-width="4" stroke-linecap="round"/><path d="M71 75A16 16 0 0 1 101 75" stroke="#555" stroke-width="4" fill="none"/><path d="M71 75A16 16 0 0 1 96 62" stroke="#e30613" stroke-width="4" fill="none"/><path d="M86 75L95 62" stroke="#ffd000" stroke-width="2"/><path d="M50 93V103H74V93M40 104H84" stroke="#aaa" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="digital-info">
+        <span class="digital-type">Programa · Simracing</span>
+        <h3>Overlays Valiente</h3>
+        <p>Overlays personalizados para iRacing: información de carrera y telemetría.</p>
+        <span class="digital-action digital-local">Aplicación sin enlace público</span>
+    </div>
+</article>
+        <article class="digital-card">
+    <div class="digital-art" aria-hidden="true"><svg viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="124" height="124" fill="#151515"/><rect x="15" y="17" width="94" height="90" rx="8" fill="#111" stroke="#555" stroke-width="2"/><rect x="15" y="17" width="94" height="16" rx="5" fill="#e30613"/><circle cx="24" cy="25" r="2" fill="#fff"/><circle cx="31" cy="25" r="2" fill="#fff"/><g fill="#282828"><rect x="24" y="42" width="76" height="15" rx="4"/><rect x="24" y="62" width="76" height="15" rx="4"/><rect x="24" y="82" width="76" height="15" rx="4"/></g><g fill="#ffd000"><circle cx="33" cy="49.5" r="4"/><circle cx="33" cy="69.5" r="4"/><circle cx="33" cy="89.5" r="4"/></g><path d="M44 50H89M44 70H78M44 90H84" stroke="#ccc" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="digital-info">
+        <span class="digital-type">Programa · Windows</span>
+        <h3>MAV Profiles</h3>
+        <p>Gestor de perfiles para Windows y automatización de aplicaciones.</p>
+        <span class="digital-action digital-local">Aplicación local</span>
+    </div>
+</article>
+        <article class="digital-card">
+    <div class="digital-art" aria-hidden="true"><svg viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="124" height="124" fill="#151515"/><rect x="13" y="22" width="98" height="80" rx="8" fill="#111" stroke="#555" stroke-width="2"/><path d="M13 39H111" stroke="#555" stroke-width="2"/><g fill="#e30613"><circle cx="23" cy="31" r="3"/><circle cx="33" cy="31" r="3"/><circle cx="43" cy="31" r="3"/></g><path d="M48 53H58Q56 42 65 42Q74 42 72 53H83V64Q94 62 94 71Q94 80 83 78V90H70Q72 80 63 80Q54 80 56 90H48V78Q37 80 37 71Q37 62 48 64Z" fill="#ffd000"/></svg></div>
+    <div class="digital-info">
+        <span class="digital-type">Extensiones · Chrome</span>
+        <h3>Extensiones para Chrome</h3>
+        <p>Herramientas para personalizar la navegación y ocultar elementos de páginas web.</p>
+        <span class="digital-action digital-local">Proyecto sin descarga pública</span>
+    </div>
+</article>
+        <article class="digital-card">
+    <div class="digital-art" aria-hidden="true"><svg viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="124" height="124" fill="#151515"/><rect x="13" y="21" width="98" height="82" rx="7" fill="#111" stroke="#555" stroke-width="2"/><path d="M13 39H111" stroke="#e30613" stroke-width="3"/><path d="M25 51L33 59L25 67M41 67H62" stroke="#ffd000" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 79H55M25 89H45" stroke="#777" stroke-width="3" stroke-linecap="round"/><circle cx="83" cy="74" r="15" fill="#202020" stroke="#ffd000" stroke-width="2"/><path d="M76 74L81 79L90 69" fill="none" stroke="#ffd000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="digital-info">
+        <span class="digital-type">Programa · Windows</span>
+        <h3>Herramientas de diagnóstico MAV</h3>
+        <p>Utilidades de análisis y mantenimiento de ordenadores Windows.</p>
+        <span class="digital-action digital-local">Herramientas locales</span>
+    </div>
+</article>
+    </div>
+</div>
+</section>
 
 
 <!-- ========================
