@@ -915,7 +915,7 @@ a.digital-card:hover,a.digital-card:focus-visible{
 }
 .digital-art svg{display:block;width:100%;height:100%;}
 .digital-info{min-width:0;}
-.digital-info h3{font-size:19px;line-height:1.35;margin:5px 0 7px;}
+.portfolio-section .digital-info h3{font-size:19px;line-height:1.35;margin:5px 0 7px;text-align:left;}
 .digital-info p{color:#aaa;font-size:14px;line-height:1.5;}
 .digital-type{color:var(--amarillo);font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;}
 .digital-action{display:block;margin-top:12px;color:var(--amarillo);font-size:13px;font-weight:bold;}
@@ -926,7 +926,7 @@ a.digital-card:hover,a.digital-card:focus-visible{
 @media(max-width:430px){
     .digital-card{padding:14px;gap:12px;}
     .digital-art{flex-basis:83px;width:83px;height:83px;}
-    .digital-info h3{font-size:16px;}
+    .portfolio-section .digital-info h3{font-size:16px;}
     .digital-info p{font-size:13px;}
 }
 
@@ -960,7 +960,6 @@ a.digital-card:hover,a.digital-card:focus-visible{
         <a href="#servicios">Servicios</a>
 
         <a href="#trabajos">Trabajos</a>
-        <a href="#desarrollo">Programas y webs</a>
 
         <a href="#precios">Precios</a>
 
@@ -1270,6 +1269,14 @@ a.digital-card:hover,a.digital-card:focus-visible{
     🎬 Ediciones
 </button>
 
+<button
+    class="tab"
+    aria-pressed="false"
+    data-main-tab="desarrollo"
+>
+    💻 Desarrollo de programas y webs
+</button>
+
 </div>
 
 
@@ -1521,19 +1528,12 @@ class="btn btn-red"
 
 
 
-</div>
-
-</section>
-
-
-
 <!-- ========================
      DESARROLLO DE PROGRAMAS Y WEBS
 ======================== -->
 
-<section id="desarrollo">
-<div class="container">
-    <h2 class="section-title">Desarrollo de <span>programas y webs</span></h2>
+<div id="desarrollo" class="portfolio-section">
+    <h3>Desarrollo de programas y webs</h3>
     <p class="section-description">Creamos páginas web y programas personalizados, adaptados a las necesidades de cada proyecto. Conoce algunos de nuestros trabajos digitales.</p>
     <div class="digital-projects">
         <a class="digital-card" href="https://toniyesther.es/" target="_blank" rel="noopener noreferrer">
@@ -1592,7 +1592,14 @@ class="btn btn-red"
 </article>
     </div>
 </div>
+
+</div>
+
 </section>
+
+
+
+
 
 
 <!-- ========================
