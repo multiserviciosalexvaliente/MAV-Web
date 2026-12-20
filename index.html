@@ -930,6 +930,36 @@ a.digital-card:hover,a.digital-card:focus-visible{
     .digital-info p{font-size:13px;}
 }
 
+
+/* Canal de YouTube — Ediciones */
+#ediciones .youtube-feature{
+    max-width:780px;
+    margin:20px auto;
+    padding:28px;
+    background:var(--gris);
+    border:1px solid #292929;
+    border-radius:11px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:14px;
+}
+#ediciones .youtube-avatar{
+    width:128px;
+    height:128px;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+}
+#ediciones .youtube-info h4{font-size:26px;line-height:1.3;}
+#ediciones .youtube-info p{color:var(--texto);font-size:15px;max-width:560px;}
+#ediciones .youtube-info .youtube-handle{color:var(--amarillo);font-size:14px;margin:4px 0 12px;}
+#ediciones .youtube-feature .btn{margin:0;}
+@media(max-width:550px){
+    #ediciones .youtube-feature{padding:22px 18px;}
+}
+
 </style>
 </head>
 
@@ -1490,39 +1520,24 @@ alt="Development Update S4 2026"
      EDICIONES
 ======================== -->
 
-<div
-    id="ediciones"
-    class="portfolio-section"
->
+<div id="ediciones" class="portfolio-section">
 
-<h3>
-    Edición de vídeo
-</h3>
+<h3>Edición de vídeo</h3>
 
-
-<p class="section-description">
-
-    Puedes ver algunos de nuestros contenidos
-    y trabajos de edición en YouTube.
-
-</p>
-
-
-<div style="text-align:center">
-
-<a
-href="https://www.youtube.com/@Alex_Valiente"
-target="_blank"
-rel="noopener noreferrer"
-class="btn btn-red"
->
-
-▶ Ver canal de YouTube
-
-</a>
-
+<div class="youtube-feature">
+    <img class="youtube-avatar"
+         src="data:image/webp;base64,UklGRtAOAABXRUJQVlA4IMQOAACQOACdASqAAIAAPsFOmksnpCIhs/s8APAYCWwA0I5cwM8pC2v6Te+TDW4P9n6n9uN5jv2S9bP0b/530cuoz9ADpS/7f/2KF30Q/Lfbn2Ev6rwaxMu5/+B62OyPgF+xN5dAN3bM1/vx7AH6q+OD4TPmHsAfzb+3/sX7KmfV6h9g79cv+3/efbW9lPoq/ukuIKPaRo//tTAyp/oNeKWpbHwRf/MWtFTmtKH7ptocq0G0CjgkUPUgU6vCdPlUyJRaBXdvx2ozlOyxtIgdlr5q8zhW/SBrirEsGwv16EUJLhBLO5WBGulbEPTda0IzFL8j3byYNeSOPG1o+yLL83RL8K/l781fViNrjYrTr7H0mDEryQml09GIpeHXmAbOkn6fPHy6tiCIz7JM4/pG+PzI2uQRMZ51mPZ+t1HIQ8L3ynwxOENsRS2NmCJaUKt203r2S+kfgmaQq2AQ0jznjS+Dg+7Expi/GiXIohSflep/wJsdjlKEzaDm0qC2aADe4bQIL4awuqWu+hCuCuZvGOXcsSQoswzyWx1Gbd6eZyCONp/T5YIRIjFL8R0f/AaushvMSEbY5i3QFwg4TSIvSwlYGxyDUe0zwIqpbT8kkLeQAAD++kOLNqs5Nvol8aGOsHyfEV/+lrohlaOesXhx1zJWIznEteq8r3dPF/yh6Ig0DCep1zFlopWNyxBIZp0j/vmFYuO8NfjsBZjgePArHMCWYboYvx9SsEOM16JTAnzu+tw9QjtGyw/9jrQdVPRMCkoCW2epL/vkN9LxXOBVA1+APTwKPShQeMcZhQuY28xgJUy2OCbK7aBkrxpKOmPy7oUJlQVqQrfF4l9SdckNtVqGREBOqsQZug63ameU85gNq7frbUQeL5D/AemyKJXY8Czy417nKu0QXXCGGCeA6EkIXR7J0npx+o+tv9rr1LR9cAbOZyn6WYkazSTpUUX0pVOROOmh9YI8suo7+bPnsiXkRfwTAokh/rSuJpHJHyNiZ5LXWQlWrVAefrNFi3Kp3mhNnomtki8HK0+nCU3hjE5DpCae2+t6jBxjiDCPd1TGtQKUMnoubvSheO3MxMEf65vXFPAQqwwpcoxNjgYv014BFNhlqeGAT8TrcjxG7oQ8MY+X9o/kdcc1HTG9Ic3rCWFQnNZQo+pN6s6Nwzc0Wn9G3HYzys1tFVBY/znr5eStrfqAOIVeWc15FbvZG7fb4jcxIw+zH+K4RkJb0KUbxYyI/9Vs6KHKd8bRRRv04p2HclFZkOV2ATIzx9zRIIat6Wijht6Y6sYEjGi7vH9t7eMpa8nhXDz6dDZYMk240XUuU6JmGRyNgIC8AG1/cqEoupBTkvRiFAwSOG3Ii80ht5vKGBDptn8GaFEffirwsEG0g4A1orqkuy3IHpecvJjaGWe5PfdK5s8+a5tLT5gqsHN+ACcJu66d82vlIQJIRx3D756RQsqy3mh18NGH9B/bO7fk8ai/f4id8wqliydjPxcg6vj8zstt+6ajQKCyqT84i1iXD2aZTqJdz11/vIayCe82jDEjdrH/1yXpVVOI6CGDMZnfLXe6xyKsB7AmboATXVF4bVd/1HE/1fmqbqlWso9aZ15FtR6BbzJlOWt0mbNkc3HROqEjlbvbqD3enmKy/WQO+h+GPOv5HANRTCwytl+y1/9t4oCqQVS3Y4wzB+n7TZZeI5Eu1HgN60J0Qwx2Dlep1MGlBGt3XBZ4zDoFiNK1nXRWkun0WzKeFWzbntRuXdxEg0B/FqwbXVs+rdocfkSLUDjlCwCXqGfm/b22hOGcuYA8hjJmm4dQWkoEENkdCn0xdd2pKQYcY5FXOT2HfUGZMZfo7AIGjqNY/l5kpeiLe7ri2H7uf5JVX9L7Kp1VHEQGW8V8rfMLtKT5tA2rQS2ynSEqIvtChmFVKGhRxF2EzdFJrmXdNfBOW+h7589SeWuwF+ML+JCMH/YZIgpabwbA09YYrTaAwsjgjBwVRc5l9uHRU2kk+QxoNqeCtVhIwjjl6I8c5mLBSvnZIqKd2SEKFoFHFmeyb7gtBot4FUjzma5pTN4Xdpm8M0kEDz6pcEjeXDaSXyFQoOq9AmYF1hCygyRNZ9RnjM04lVmptVCVk1EapogFcDnujw+B9naCXANI17zqXVD/twnX1nB2evAfy1TzzL6N9ujEUbCaAQO8Hktqs1HXBHw13Jo/XTKZBlMTHFfPZug/JdaYYwKJhwhubMHiQ1tt2EkFlX6qscjqnwhZes77+zGWfZ4HYMwfi+UlSABnVqiFOMgJrNr4PovUkq0rXVtbAzj74FksyIEA3HtfelwZK1UvBrNUN3uexTjzl6S/AUqPdq148sEFgg5+mdHnVNyai5QccAdsM71M+tpmqWJI4zT0H3A+YEYchdtVlS/i/CViWPO5tkHhi1vq8n0OYhP+NtJyCa4G6HLZSk9CvveyUG2wZbT4sUoBWZU6SVtuejtD6ujdqiVUUNSWXmEV0yLGDFkbRWiQSqQeKSEOp0pGjSqXrnHdD6dXG+Fji5DJV7/9Pjx4wwpiaaD7bXizxj0a2ho6T6DL6j7/81996bi4UyvQ7pkf9fP31vuUFPIqlY6DLpcqfv3zF7+GxBrA0erla0UXpWyquhRtaI5oeMBVXyYqOfBJBY0WBsMqUhSKEvCfUz5tJd59Sd0JTW/JcfRhXXbosBPBNn3SoPSP9dgJnPktDOxdIuPmDKNYEbPwwpMG/6j1m0U6NQ/P6M0gqx6PDIE6KmekDHz9pzedcsGAtD33piTpOK82h6dNqNu7N4G0YAsifu9uomMkB56Y8CI8sIfXSQGBYX7Ioj3b3lTCSbkOEXMlSqkVaRW3ov89FX/gAAS++GV4vHbTOUNYYtjSJqcRFvrblc37FyyuOYoKbLuc+FUOJiIFB23XqzqPIMYsb7u7iDWcA0JTeWeANozpWUCUABMCfSnENshq4Urm5MZCkbVEEceGRgFjSCGLOI3BSrtRLOmfmAm8RXKFjm69XayMXRVJh8udgAdERhINFrVAIHqlqrhd5g/FminuaupGitKfZUKuzSxB1BZaQbFrNxHqFJgPieCCXLWwTNHkqeK7yevcv27/29CDMEeV97885U96Z3juaGXmeOT1fv6h5Gs3bnG9dBoDUB5IaETqqMgTIxPpOZsxjnc/cS2Cpv1sAjRTu/dA4aIAGqNO5b2w8sKiEjimEh5+OrikwMQ5Ao3l/2Vc+Dm5PskrtCrF0z2whOTFqrzlv4yMA2du6Ak7EmysUX4oMK88QM/K9Omp66i/Vb5FZgxHSyw9fzKZuDHHzABtsk+VY93h97wv0kZ9QtuvoxALPABGmbSyuZt37Dax/7NOpIb10Avm5E1OjXAuJfqRH6gq7iQBbi+jjTFTLas/J+Gkl3wloRq2LAx13I4tLsWBSNDJpBWR+wc/vvayWWccsSM0obuK8+9MSv4TJdstVRQjhyfWM4tBA2IJ9WFrTYN9udZRUFo5b5MjRogqvlAmrH37dKh8Bp1I1UpNOYvHfG/6eMf8VnLVVxm/k993U+t3rZ4vSdjy/OVrOKC7S/sjakX32PugqY5YefFsaJWKJzvT6EgOLdbn/g3K3I+C+mTPDdzbbbQSzdw6R+GkiXi4Bkv/y9TyiwdloXwZ1zquUJ2h8PCMrlj51QJIIqPXqj7ZtIDf1S4oW91Y+3vWz2TEHsB0mnC9FzwZg/m+K0os6/Ad1mpovIJ+2socbPG/JPeeW7i8k4SaryzEW2oZAkZCsFpTENbClm4WPkJK4GomiAQavV0Q/zIx81d6m2sOFXPzU8IzwCpe+2WeU/9lOoSPrGRT1VKgJi78BSGgMxj3oxCOSZ9WYU/iUC5xl8W4pkN+5l8aMD5WAXAy1gj3Y34ZWtXSaaajrHc1o/5ZnnuwKWGBGSfsOW+vPs0S0cb9LcCdpAqZXxQTvMSlAb/Rm3SqiR/KkX40z5NoRxFnqZsuNEHETU14Bq+si4RLIi83mHSsZDWDgkXyeDqgHCvhCElfEetQHTo7fpClKw3Z3ieKR0miXI//ObdeaHWNC4bzG24j5NSvU9nCCBdGSVrbsFUXSqL+6C1c39Iy7BHRm1NXDWcz/8fzfG/dH5brebmfrgLyOt2/Zv2es2timQAfMfaLMi/2Y59sjrVE1uynfffltfZK/0fVyoKZ6mtuJmSMoTOoavxb1Iip1dha7uqkht59wQEc3isqx5uv4io/DBv4NOXwrqiaqTGVJ3i9ioKzkdspFQ3YIVYg3NnxpvvOc5VmHFz2oWZ4EdGLZFhM6gldDaxmZabH4fGu9ljvPQsxFCcoGRVj27tHlpVQkq9X82A/petmah+i92Tii54a1apZgxenFJJFATFdkDXrDV85cgNa5osVXNFka078SQKIP9s0zrvcD3Ykpfkc2cTo//vNyuV+woxpLvPmxprOyXp+57hPfYFuT/6P7pEsvqtf0PRfBoJsgIX7qqspfHaGZP0eJfNiadd31EEU5kccKMQ+ytjKe3bmrBwy2cyfzCF5Kwq3zlEGjY3EmyBoQQGbf8f9JYBVaSelZ5+Vq9eTLVFtDM392DHis30X7AHv3vP+0Fed9Ym9gYo+kWGPN0EUXAcreHni7qEs6xKvaQb0u9F6GuNAB99DHVJR9CRh/BWfLplml48fDdyXbp5GCFGVo8anI+P2laqekdY9g1kMPDYcYwTIM0E42ACau/4XSYaVYPqeUWyXmE6TKNdPD/m245miyQ3g6U2y32dVnTXspcb0LRtuJ/NVnjoQv6EGpQ8kkXZLxtpMmOp/9cfneNm6zNyJoMP1oWnbTkMtX+SjyJ3PlgFXwlN2u7gp8DkCSi1D28l5ZEzehMRNAADp8AVhjLR5AenTDkfjaIy2iIh7IsUMwHc0o27RC8u6q2iAqBeW1G2v6QBDa/Ug1tY4GcvfK8bfy4xY/GwNC5l/CSUL2qJonXCKyBgpT9D+AgkX4pciGxS348FPnyImxgYdkmI+/ygQjNam6JwBIA0joPM+aq7dH9qLOwqgApMa2pbbiBUDyqGA42AivNE9nkioAAA="
+         alt="Logo del canal Alex_Valiente"
+         width="128" height="128" loading="lazy" decoding="async">
+    <div class="youtube-info">
+        <h4>Alex_Valiente</h4>
+        <p class="youtube-handle">@Alex_Valiente</p>
+        <p>En mi canal encontrarás vídeos de iRacing, carreras de simracing, tutoriales y novedades del simulador. También puedes ver algunos de mis trabajos de edición de vídeo.</p>
+    </div>
+    <a href="https://www.youtube.com/@Alex_Valiente" target="_blank" rel="noopener noreferrer" class="btn btn-red">
+        ▶ Ver canal de YouTube
+    </a>
 </div>
-
 
 </div>
 
