@@ -960,6 +960,52 @@ a.digital-card:hover,a.digital-card:focus-visible{
     #ediciones .youtube-feature{padding:22px 18px;}
 }
 
+/* Contacto contextual de servicios y proyectos */
+.mav-service-contact{
+    margin:0 auto 26px;
+    padding:22px 24px;
+    text-align:center;
+    border:1px solid #303030;
+    border-radius:12px;
+    background:var(--gris);
+}
+.mav-service-contact h4{font-size:21px;line-height:1.3;margin:0 0 6px;}
+.mav-service-contact p{color:#bbb;font-size:15px;margin:0 auto 14px;max-width:680px;}
+.mav-service-contact-featured{
+    padding:34px 22px;
+    border-top:3px solid var(--rojo);
+    background:radial-gradient(ellipse at top,rgba(227,6,19,.13),transparent 75%),var(--gris);
+}
+.mav-service-contact-featured h4{font-size:clamp(24px,4vw,36px);color:var(--amarillo);}
+.mav-contact-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.mav-service-contact .mav-contact-actions{justify-content:center;gap:12px;}
+.mav-contact-link{
+    display:inline-flex;justify-content:center;align-items:center;gap:7px;
+    padding:9px 12px;border:1px solid transparent;border-radius:8px;
+    font-size:13px;font-weight:bold;line-height:1.35;
+    transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;
+}
+.mav-contact-link svg{width:17px;height:17px;flex-shrink:0;}
+.mav-contact-wa{background:#167943;color:#fff;}
+.mav-contact-wa:hover{background:#116438;}
+.mav-contact-mail{border-color:var(--amarillo);color:var(--amarillo);background:transparent;}
+.mav-contact-mail:hover{background:rgba(255,208,0,.1);}
+.mav-contact-link:hover{transform:translateY(-2px);box-shadow:0 4px 12px #0004;}
+.mav-contact-link:active{transform:translateY(0);}
+.mav-contact-link:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.digital-info .mav-contact-actions{margin-top:10px;}
+.mav-service-contact .mav-contact-link{padding:12px 18px;font-size:14px;}
+@media(max-width:430px){
+    .mav-service-contact{padding:18px 12px;}
+    .mav-service-contact-featured{padding:25px 12px;}
+    .mav-contact-link{padding:8px 9px;}
+    .digital-info .mav-contact-link{font-size:12px;}
+}
+@media(prefers-reduced-motion:reduce){
+    .mav-contact-link{transition:none;}
+    .mav-contact-link:hover{transform:none;}
+}
+
 </style>
 </head>
 
@@ -1324,6 +1370,15 @@ a.digital-card:hover,a.digital-card:focus-visible{
     Skins
 </h3>
 
+<div class="mav-service-contact">
+    <h4>¿Quieres una skin personalizada?</h4>
+    <p>Cuéntanos qué coche, equipo o diseño tienes en mente.</p>
+<div class="mav-contact-actions" role="group" aria-label="Contactar sobre Skins">
+    <a class="mav-contact-link mav-contact-wa" href="https://wa.me/34622292681?text=Hola%2C%20estoy%20interesado%20en%20solicitar%20una%20skin%20personalizada.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20las%20posibilidades%20de%20dise%C3%B1o%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp sobre Skins"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5"/></svg><span>WhatsApp</span></a>
+    <a class="mav-contact-link mav-contact-mail" href="mailto:multiserviciosalexvaliente@gmail.com?subject=Consulta%20MAV%20-%20Skins&amp;body=Hola%2C%20estoy%20interesado%20en%20solicitar%20una%20skin%20personalizada.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20las%20posibilidades%20de%20dise%C3%B1o%20y%20precios." aria-label="Contactar por correo sobre Skins"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo electrónico</span></a>
+</div>
+</div>
+
 
 <div class="tabs" id="skinTabs">
 
@@ -1387,6 +1442,15 @@ a.digital-card:hover,a.digital-card:focus-visible{
 
 <h3>Impresión 3D personalizada</h3>
 
+<div class="mav-service-contact">
+    <h4>Solicita tu pieza personalizada</h4>
+    <p>Explícanos qué necesitas fabricar y consultaremos las posibilidades.</p>
+<div class="mav-contact-actions" role="group" aria-label="Contactar sobre Impresión 3D">
+    <a class="mav-contact-link mav-contact-wa" href="https://wa.me/34622292681?text=Hola%2C%20estoy%20interesado%20en%20solicitar%20una%20impresi%C3%B3n%203D%20o%20una%20pieza%20personalizada.%20Me%20gustar%C3%ADa%20consultar%20las%20posibilidades%20de%20fabricaci%C3%B3n%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp sobre Impresión 3D"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5"/></svg><span>WhatsApp</span></a>
+    <a class="mav-contact-link mav-contact-mail" href="mailto:multiserviciosalexvaliente@gmail.com?subject=Consulta%20MAV%20-%20Impresi%C3%B3n%203D&amp;body=Hola%2C%20estoy%20interesado%20en%20solicitar%20una%20impresi%C3%B3n%203D%20o%20una%20pieza%20personalizada.%20Me%20gustar%C3%ADa%20consultar%20las%20posibilidades%20de%20fabricaci%C3%B3n%20y%20precios." aria-label="Contactar por correo sobre Impresión 3D"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo electrónico</span></a>
+</div>
+</div>
+
 <div class="service service-3d">
 
     <p>
@@ -1433,6 +1497,15 @@ a.digital-card:hover,a.digital-card:focus-visible{
 <h3>
     Miniaturas
 </h3>
+
+<div class="mav-service-contact">
+    <h4>Miniaturas personalizadas</h4>
+    <p>Cuéntanos tu idea y diseñaremos una miniatura adaptada a tu contenido.</p>
+<div class="mav-contact-actions" role="group" aria-label="Contactar sobre Miniaturas">
+    <a class="mav-contact-link mav-contact-wa" href="https://wa.me/34622292681?text=Hola%2C%20estoy%20interesado%20en%20solicitar%20una%20miniatura%20personalizada.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp sobre Miniaturas"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5"/></svg><span>WhatsApp</span></a>
+    <a class="mav-contact-link mav-contact-mail" href="mailto:multiserviciosalexvaliente@gmail.com?subject=Consulta%20MAV%20-%20Miniaturas&amp;body=Hola%2C%20estoy%20interesado%20en%20solicitar%20una%20miniatura%20personalizada.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n." aria-label="Contactar por correo sobre Miniaturas"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo electrónico</span></a>
+</div>
+</div>
 
 
 <div class="thumbnail-grid">
@@ -1524,6 +1597,15 @@ alt="Development Update S4 2026"
 
 <h3>Edición de vídeo</h3>
 
+<div class="mav-service-contact">
+    <h4>Edición de vídeo personalizada</h4>
+    <p>Cuéntanos qué tipo de vídeo necesitas editar.</p>
+<div class="mav-contact-actions" role="group" aria-label="Contactar sobre Ediciones">
+    <a class="mav-contact-link mav-contact-wa" href="https://wa.me/34622292681?text=Hola%2C%20estoy%20interesado%20en%20contratar%20un%20trabajo%20de%20edici%C3%B3n.%20Me%20gustar%C3%ADa%20consultar%20las%20posibilidades%20y%20precios." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp sobre Ediciones"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5"/></svg><span>WhatsApp</span></a>
+    <a class="mav-contact-link mav-contact-mail" href="mailto:multiserviciosalexvaliente@gmail.com?subject=Consulta%20MAV%20-%20Ediciones&amp;body=Hola%2C%20estoy%20interesado%20en%20contratar%20un%20trabajo%20de%20edici%C3%B3n.%20Me%20gustar%C3%ADa%20consultar%20las%20posibilidades%20y%20precios." aria-label="Contactar por correo sobre Ediciones"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo electrónico</span></a>
+</div>
+</div>
+
 <div class="youtube-feature">
     <img class="youtube-avatar"
          src="data:image/webp;base64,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"
@@ -1550,6 +1632,15 @@ alt="Development Update S4 2026"
 <div id="desarrollo" class="portfolio-section">
     <h3>Desarrollo de programas y webs</h3>
     <p class="section-description">Creamos páginas web y programas personalizados, adaptados a las necesidades de cada proyecto. Conoce algunos de nuestros trabajos digitales.</p>
+
+<div class="mav-service-contact mav-service-contact-featured">
+    <h4>Programas y webs personalizadas</h4>
+    <p>¿Tienes una idea? Desarrollamos programas, herramientas, automatizaciones y páginas web adaptadas a tus necesidades.</p>
+<div class="mav-contact-actions" role="group" aria-label="Contactar sobre Programas y webs personalizadas">
+    <a class="mav-contact-link mav-contact-wa" href="https://wa.me/34622292681?text=Hola%2C%20estoy%20interesado%20en%20desarrollar%20un%20programa%20o%20una%20p%C3%A1gina%20web%20personalizada.%20Me%20gustar%C3%ADa%20comentar%20mi%20idea%20y%20consultar%20las%20posibilidades." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp sobre Programas y webs personalizadas"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5"/></svg><span>WhatsApp</span></a>
+    <a class="mav-contact-link mav-contact-mail" href="mailto:multiserviciosalexvaliente@gmail.com?subject=Consulta%20MAV%20-%20Programas%20y%20webs%20personalizadas&amp;body=Hola%2C%20estoy%20interesado%20en%20desarrollar%20un%20programa%20o%20una%20p%C3%A1gina%20web%20personalizada.%20Me%20gustar%C3%ADa%20comentar%20mi%20idea%20y%20consultar%20las%20posibilidades." aria-label="Contactar por correo sobre Programas y webs personalizadas"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo electrónico</span></a>
+</div>
+</div>
     <div class="digital-projects">
         <a class="digital-card" href="https://toniyesther.es/" target="_blank" rel="noopener noreferrer">
     <div class="digital-art" style="background:#fafafa"><img src="data:image/webp;base64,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" alt="Logotipo de Toñi &amp; Esther" width="400" height="142" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;object-fit:contain;transform:scale(1.7)"></div>
@@ -1576,6 +1667,10 @@ alt="Development Update S4 2026"
         <h3>Overlays Valiente</h3>
         <p>Overlays personalizados para iRacing: información de carrera y telemetría.</p>
         <span class="digital-action digital-local">Aplicación sin enlace público</span>
+        <div class="mav-contact-actions" role="group" aria-label="Contactar sobre Overlays Valiente">
+    <a class="mav-contact-link mav-contact-wa" href="https://wa.me/34622292681?text=Hola%2C%20estoy%20interesado%20en%20Overlays%20Valiente.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20los%20overlays%20y%20sus%20posibilidades%20de%20personalizaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp sobre Overlays Valiente"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5"/></svg><span>WhatsApp</span></a>
+    <a class="mav-contact-link mav-contact-mail" href="mailto:multiserviciosalexvaliente@gmail.com?subject=Consulta%20MAV%20-%20Overlays%20Valiente&amp;body=Hola%2C%20estoy%20interesado%20en%20Overlays%20Valiente.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20los%20overlays%20y%20sus%20posibilidades%20de%20personalizaci%C3%B3n." aria-label="Contactar por correo sobre Overlays Valiente"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo electrónico</span></a>
+</div>
     </div>
 </article>
         <article class="digital-card">
@@ -1585,15 +1680,10 @@ alt="Development Update S4 2026"
         <h3>MAV Power Manager</h3>
         <p>Gestor inteligente de energía para Windows con hibernación optimizada, horarios y automatizaciones personalizables, protección del trabajo, guardado en aplicaciones compatibles y estadísticas de uso por aplicación. Acceso rápido desde la barra de tareas.</p>
         <span class="digital-action digital-local">Aplicación local</span>
-    </div>
-</article>
-        <article class="digital-card">
-    <div class="digital-art" aria-hidden="true"><svg viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="124" height="124" fill="#151515"/><rect x="15" y="17" width="94" height="90" rx="8" fill="#111" stroke="#555" stroke-width="2"/><rect x="15" y="17" width="94" height="16" rx="5" fill="#e30613"/><circle cx="24" cy="25" r="2" fill="#fff"/><circle cx="31" cy="25" r="2" fill="#fff"/><g fill="#282828"><rect x="24" y="42" width="76" height="15" rx="4"/><rect x="24" y="62" width="76" height="15" rx="4"/><rect x="24" y="82" width="76" height="15" rx="4"/></g><g fill="#ffd000"><circle cx="33" cy="49.5" r="4"/><circle cx="33" cy="69.5" r="4"/><circle cx="33" cy="89.5" r="4"/></g><path d="M44 50H89M44 70H78M44 90H84" stroke="#ccc" stroke-width="3" stroke-linecap="round"/></svg></div>
-    <div class="digital-info">
-        <span class="digital-type">Programa · Windows</span>
-        <h3>MAV Profiles</h3>
-        <p>Gestor de perfiles para Windows y automatización de aplicaciones.</p>
-        <span class="digital-action digital-local">Aplicación local</span>
+        <div class="mav-contact-actions" role="group" aria-label="Contactar sobre MAV Power Manager">
+    <a class="mav-contact-link mav-contact-wa" href="https://wa.me/34622292681?text=Hola%2C%20estoy%20interesado%20en%20MAV%20Power%20Manager.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20programa%20y%20sus%20posibilidades%20de%20personalizaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp sobre MAV Power Manager"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5"/></svg><span>WhatsApp</span></a>
+    <a class="mav-contact-link mav-contact-mail" href="mailto:multiserviciosalexvaliente@gmail.com?subject=Consulta%20MAV%20-%20MAV%20Power%20Manager&amp;body=Hola%2C%20estoy%20interesado%20en%20MAV%20Power%20Manager.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20programa%20y%20sus%20posibilidades%20de%20personalizaci%C3%B3n." aria-label="Contactar por correo sobre MAV Power Manager"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo electrónico</span></a>
+</div>
     </div>
 </article>
         <article class="digital-card">
@@ -1603,6 +1693,10 @@ alt="Development Update S4 2026"
         <h3>Extensiones para Chrome</h3>
         <p>Herramientas para personalizar la navegación y ocultar elementos de páginas web.</p>
         <span class="digital-action digital-local">Proyecto sin descarga pública</span>
+        <div class="mav-contact-actions" role="group" aria-label="Contactar sobre Extensiones para Chrome">
+    <a class="mav-contact-link mav-contact-wa" href="https://wa.me/34622292681?text=Hola%2C%20estoy%20interesado%20en%20las%20extensiones%20para%20Chrome%20de%20MAV.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20las%20herramientas%20disponibles%20o%20solicitar%20una%20extensi%C3%B3n%20personalizada." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp sobre Extensiones para Chrome"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5"/></svg><span>WhatsApp</span></a>
+    <a class="mav-contact-link mav-contact-mail" href="mailto:multiserviciosalexvaliente@gmail.com?subject=Consulta%20MAV%20-%20Extensiones%20para%20Chrome&amp;body=Hola%2C%20estoy%20interesado%20en%20las%20extensiones%20para%20Chrome%20de%20MAV.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20las%20herramientas%20disponibles%20o%20solicitar%20una%20extensi%C3%B3n%20personalizada." aria-label="Contactar por correo sobre Extensiones para Chrome"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo electrónico</span></a>
+</div>
     </div>
 </article>
         <article class="digital-card">
@@ -1612,6 +1706,10 @@ alt="Development Update S4 2026"
         <h3>Herramientas de diagnóstico MAV</h3>
         <p>Utilidades de análisis y mantenimiento de ordenadores Windows.</p>
         <span class="digital-action digital-local">Herramientas locales</span>
+        <div class="mav-contact-actions" role="group" aria-label="Contactar sobre Herramientas de diagnóstico MAV">
+    <a class="mav-contact-link mav-contact-wa" href="https://wa.me/34622292681?text=Hola%2C%20estoy%20interesado%20en%20las%20herramientas%20de%20diagn%C3%B3stico%20MAV.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp sobre Herramientas de diagnóstico MAV"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L4 20l1-3.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5"/></svg><span>WhatsApp</span></a>
+    <a class="mav-contact-link mav-contact-mail" href="mailto:multiserviciosalexvaliente@gmail.com?subject=Consulta%20MAV%20-%20Herramientas%20de%20diagn%C3%B3stico%20MAV&amp;body=Hola%2C%20estoy%20interesado%20en%20las%20herramientas%20de%20diagn%C3%B3stico%20MAV.%20Me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20funcionalidades." aria-label="Contactar por correo sobre Herramientas de diagnóstico MAV"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Correo electrónico</span></a>
+</div>
     </div>
 </article>
     </div>
