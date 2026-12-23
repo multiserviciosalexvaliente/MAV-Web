@@ -1006,6 +1006,9 @@ a.digital-card:hover,a.digital-card:focus-visible{
     .mav-contact-link:hover{transform:none;}
 }
 
+/* Galería de impresión 3D: mismas tarjetas y controles que Skins. */
+#printProjects{margin-top:24px;}
+#printProjects .project-image{aspect-ratio:1/1;}
 </style>
 </head>
 
@@ -1480,6 +1483,8 @@ a.digital-card:hover,a.digital-card:focus-visible{
     </a>
 
 </div>
+
+<div id="printProjects" class="projects" aria-label="Galería de trabajos de impresión 3D"></div>
 
 </div>
 
@@ -2826,6 +2831,44 @@ button.dataset.mainTab
 /* CARGAR CRT AL PRINCIPIO */
 
 renderSkins("crt");
+
+/* GALERÍA DE IMPRESIÓN 3D */
+function renderPrintGallery(){
+    const category="impresion3d";
+    const counts=[4,3,4,4,4,5,4,4,4];
+    const pad=n=>String(n).padStart(2,"0");
+    skinData[category]=counts.map((count,i)=>({
+        currentPhoto:0,
+        photos:Array.from({length:count},(_,j)=>
+            "trabajos/impresion3d/objeto-"+pad(i+1)+"-"+pad(j+1)+".webp")
+    }));
+    const container=document.getElementById("printProjects");
+    container.replaceChildren();
+    skinData[category].forEach((project,index)=>{
+        const card=document.createElement("div");
+        card.className="project";
+        card.setAttribute("role","group");
+        card.setAttribute("aria-label","Fotografías del objeto "+(index+1));
+        card.innerHTML='<div class="project-image">'+
+            '<button type="button" class="arrow arrow-left" aria-label="Foto anterior">‹</button>'+
+            '<img loading="lazy" decoding="async" alt="Objeto impreso en 3D">'+
+            '<span class="photo-status" role="status" hidden></span>'+
+            '<button type="button" class="arrow arrow-right" aria-label="Foto siguiente">›</button>'+
+            '<div class="photo-counter" aria-live="polite"></div></div>';
+        const img=card.querySelector("img");
+        const counter=card.querySelector(".photo-counter");
+        img.id="photo-"+category+"-"+index;
+        counter.id="counter-"+category+"-"+index;
+        counter.textContent="1 / "+project.photos.length;
+        card.querySelector(".arrow-left").addEventListener("click",()=>changePhoto(category,index,-1));
+        card.querySelector(".arrow-right").addEventListener("click",()=>changePhoto(category,index,1));
+        img.src=imageURL(project.photos[0]);
+        container.appendChild(card);
+        watchInitialImage(img,card.querySelector(".photo-status"));
+    });
+}
+
+renderPrintGallery();
 
 
 </script>
